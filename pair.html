@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pairing</title><link rel="icon" href="favicon.ico"><script src="theme.js"></script><link rel="stylesheet" href="style.css">
+<style>body{display:grid;place-items:center;min-height:100vh;text-align:center;padding:20px}.pl{width:64px;height:64px;border-radius:16px;margin-bottom:10px}</style></head>
+<body><div><img class="pl" src="logo.png" alt=""><h2 id="t">Finishing pairing…</h2><p id="m"></p></div>
+<script>
+(async()=>{const p=new URLSearchParams(location.hash.slice(1)),t=document.getElementById('t'),m=document.getElementById('m');
+try{const r=await fetch('/api/answer',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+p.get('t')},body:JSON.stringify({code:p.get('a')})});
+if(!r.ok)throw new Error((await r.json()).error||'HTTP '+r.status);t.textContent='Sent to the computer';t.className='ok';m.textContent='You can close this tab and go back to the chat page.';setTimeout(()=>{try{window.close()}catch(e){}},1200);}
+catch(e){t.textContent='Could not reach the computer';t.className='err';m.textContent=String(e.message||e)+' Copy the reply code instead and paste it into LS AI Studio.';}
+history.replaceState(null,'',location.pathname);})();
+</script></body></html>

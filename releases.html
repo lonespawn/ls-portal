@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0d13">
+<title>Downloads | LS Portal</title>
+<meta name="description" content="Manually curated downloads for LS applications and LS AI Studio.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="center wide">
+  <header class="site">
+    <a class="logo" href="index.html"><img src="logo.png" alt=""><div>LS Portal<small>for LS AI Studio</small></div></a>
+    <nav><a href="index.html">Portal</a><a class="on" href="releases.html">Downloads</a><span id="tb"></span></nav>
+  </header>
+  <div class="hero"><h1><span class="grad">Downloads</span></h1><p>Manually added downloads for LS applications and LS AI Studio. Each entry shows the application, version, and file type.</p></div>
+  <div id="list" class="dlgrid"></div>
+  <div class="foot"><a href="index.html">Back to the portal</a><span>·</span><a href="https://github.com/lonespawn" target="_blank" rel="noopener">Made by LoneSpawn</a><span>·</span><span>MIT licensed</span></div>
+</div>
+<script src="downloads-data.js"></script>
+<script>
+(function () {
+  var data = Array.isArray(window.LS_DOWNLOADS) ? window.LS_DOWNLOADS : [];
+  if (window.LS_THEME) document.getElementById('tb').appendChild(LS_THEME.button());
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function safe(u) { u = String(u || ''); return /^(https?:\/\/|[A-Za-z0-9_./%-]+$)/i.test(u) && !/^(javascript|data):/i.test(u) ? u : '#'; }
+  var list = document.getElementById('list');
+  if (!data.length) list.appendChild(el('div', 'card dim', 'No downloads are listed yet.'));
+  data.forEach(function (r) {
+    var card = el('article', 'card dlcard');
+    card.appendChild(el('span', 'ftype', r.filetype || 'File'));
+    card.appendChild(el('h3', '', r.application || 'Untitled application'));
+    if (r.version) card.appendChild(el('span', 'dlversion', 'Version ' + r.version));
+    card.appendChild(el('p', '', r.description || ''));
+    var a = el('a', 'btn primary', 'Download'); a.href = safe(r.link); a.target = '_blank'; a.rel = 'noopener'; card.appendChild(a);
+    list.appendChild(card);
+  });
+})();
+</script>
+</body>
+</html>
